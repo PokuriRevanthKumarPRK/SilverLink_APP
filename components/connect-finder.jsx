@@ -93,7 +93,7 @@ export function ConnectFinder() {
 
       {candidate.sharedInterests.length > 0 && (
         <p className="text-lg leading-relaxed text-foreground">
-          {t('matchReason', { interests: candidate.sharedInterests.join(', ') })}
+          {t('matchReason', { interests: candidate.sharedInterests.map((interest) => interest.name).join(', ') })}
         </p>
       )}
 

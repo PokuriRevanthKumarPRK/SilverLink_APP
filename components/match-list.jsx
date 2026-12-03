@@ -49,7 +49,7 @@ export function MatchList() {
           {match.sharedInterests.length > 0 && (
             <p className="text-lg text-foreground">
               <span className="font-bold">{t('sharedInterests')}: </span>
-              {match.sharedInterests.join(', ')}
+              {match.sharedInterests.map((interest) => interest.name).join(', ')}
             </p>
           )}
 
