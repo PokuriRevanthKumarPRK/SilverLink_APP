@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #fbf7ef;
+  --foreground: #1b2430;
+  --surface: #ffffff;
+  --muted: #f1ebdf;
+  --muted-foreground: #4f5968;
+  --primary: #1f3a68;
+  --primary-foreground: #ffffff;
+  --accent: #e6eefa;
+  --accent-foreground: #1f3a68;
+  --success: #2e6b4f;
+  --danger: #9b2c2c;
+  --border: #d6cdbb;
+  --ring: #1f3a68;
+  --radius: 1rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+  --font-sans: var(--font-atkinson), "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-size: 18px;
+  }
+
+  html[data-text-size="large"] {
+    font-size: 21px;
+  }
+
+  html[data-text-size="largest"] {
+    font-size: 24px;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    line-height: 1.6;
+  }
+
+  :lang(zh) {
+    font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", var(--font-atkinson), sans-serif;
+  }
+
+  :lang(ta) {
+    font-family: "Noto Sans Tamil", "Nirmala UI", "Latha", var(--font-atkinson), sans-serif;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
