@@ -20,7 +20,7 @@ test('declining ends the proposal immediately', () => {
 test('a consent from the second user is recorded on the second side', () => {
   const result = applyConsent(pendingMatch, 'bob', true)
   assert.equal(result.consent_b, true)
-  assert.equal(result.consent_a, undefined)
+  assert.equal(result.consent_a, false)
 })
 
 test('registration rejects a short password and an invalid email', () => {
