@@ -26,11 +26,15 @@
 - RLS: AACs cannot read other AACs' members/codes/subscription; role escalation blocked at DB level.
 - Org registration starts as "Pending Approval"; invitation generation blocked unless org approved, subscription active, capacity free.
 - `platform_admin_setup` table grants locked down (no policies, restricted grants).
-- One-time admin bootstrap at `/org/admin-setup` gated by server env `SILVERLINK_ADMIN_SETUP_TOKEN` (long random value set in project environment settings; never stored in code). First successful claim becomes platform admin.
+- One-time admin bootstrap at `/org/admin-setup` gated by server env `SILVERLINK_ADMIN_SETUP_TOKEN` (set in Bolt's project environment variables alongside Supabase creds; never stored in code). First successful claim becomes platform admin; then claim role via that page signed in as the intended admin account.
 - Default Data API grants to `anon` are expected platform behavior (RLS blocks rows).
+- Dev server required disabling Turbopack on this platform to run.
+- App routes: `/` customer landing, `/org` staff dashboard, `/org/register`, `/org/sign-in`, `/org/admin-setup`, `/org/admin` (admin console post-claim).
+- Supabase project ID mismatch flagged to user: user referenced project `supabase-orange-elephant` (ID ending `...vuhz`), but app config points to a different project (ID ending `...qtka`); new tables were created on the Bolt-connected project. Awaiting user confirmation which is correct; will reconnect/re-apply if wrong.
 
 ## Open questions & assumptions
 
 - Payment integration pending; subscriptions currently manual/demo via admin console.
 - Admin token setup not yet confirmed completed by user.
+- Which Supabase project is the intended backend (ID mismatch above) unresolved.
 - Assumed table schemas inferred from existing Customer screens are correct.
