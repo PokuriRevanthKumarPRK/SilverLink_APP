@@ -8,6 +8,8 @@ import { Button } from '@/components/ui/button'
 import { MIN_PASSWORD_LENGTH } from '@/lib/validation'
 import { createClient } from '@/lib/supabase/client'
 
+const INVITE_CODE_PATTERN = /^[A-Za-z0-9-]{3,40}$/
+
 export function AuthForm({ mode }) {
   const { t, locale } = useTranslation()
   const router = useRouter()
@@ -22,6 +24,7 @@ export function AuthForm({ mode }) {
     const email = String(form.get('email') ?? '').trim()
     const password = String(form.get('password') ?? '')
     const displayName = String(form.get('displayName') ?? '').trim()
+    const invitationCode = String(form.get('invitationCode') ?? '').trim()
     setError('')
 
     if (isSignUp && (displayName.length === 0 || password.length < MIN_PASSWORD_LENGTH)) {
@@ -46,6 +49,26 @@ export function AuthForm({ mode }) {
       if (signUpError) {
         setError(t('errorGeneric'))
         return
+      }
+      if (invitationCode) {
+        if (!INVITE_CODE_PATTERN.test(invitationCode)) {
+          setError(t('errorGeneric'))
+          return
+        }
+        try {
+          const response = await fetch('/api/invitations/redeem', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code: invitationCode }),
+          })
+          if (!response.ok) {
+            setError(t('errorGeneric'))
+            return
+          }
+        } catch {
+          setError(t('errorGeneric'))
+          return
+        }
       }
       if (data.session) {
         router.push('/onboarding')
@@ -127,6 +150,22 @@ export function AuthForm({ mode }) {
           className="rounded-lg border border-input bg-background px-4 py-3 text-lg text-foreground"
         />
       </div>
+
+      {isSignUp && (
+        <div className="flex flex-col gap-2">
+          <label htmlFor="invitationCode" className="text-lg font-bold text-foreground">
+            {t('invitationCodeLabel')}
+          </label>
+          <p className="text-base text-muted-foreground">{t('invitationCodeHint')}</p>
+          <input
+            id="invitationCode"
+            name="invitationCode"
+            type="text"
+            maxLength={40}
+            className="rounded-lg border border-input bg-background px-4 py-3 text-lg text-foreground"
+          />
+        </div>
+      )}
 
       {error && (
         <p role="alert" className="rounded-lg bg-destructive/10 p-4 text-lg text-destructive">
