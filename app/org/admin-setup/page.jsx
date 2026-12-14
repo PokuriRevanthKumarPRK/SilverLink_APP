@@ -30,6 +30,18 @@ export default async function AdminSetupPage({ searchParams }) {
           </p>
         )}
 
+        {error === 'not_configured' && (
+          <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted p-4 text-base text-foreground">
+            <p className="font-bold">Where to set the token:</p>
+            <p>
+              It must go in the app&apos;s own environment settings (the same place SUPABASE_URL lives) — not the
+              Supabase dashboard secrets tab, which only affects Supabase edge functions. In Bolt, add it under
+              project settings, Environment variables / Secrets, with the name SILVERLINK_ADMIN_SETUP_TOKEN, then
+              restart or redeploy the app.
+            </p>
+          </div>
+        )}
+
         <div className="flex flex-col gap-2">
           <label htmlFor="setupToken" className="font-bold text-foreground">
             Setup token
