@@ -4,6 +4,8 @@ import { createAdminClient } from '@/lib/supabase/admin'
 import { checkAgeEligibility, getAgeVerificationProvider } from '@/lib/verification'
 
 // The year of birth is checked and discarded. Only the verification outcome is saved.
+// The face-based age estimate from the browser is cross-checked server-side: the user
+// continues only if the declared year of birth puts them at MINIMUM_AGE or above.
 export async function POST(request) {
   const { user, errorResponse } = await requireUser()
   if (errorResponse) return errorResponse

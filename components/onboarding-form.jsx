@@ -8,6 +8,7 @@ import { REGION_OPTIONS } from '@/lib/regions'
 import { LOCALES, LOCALE_NAMES } from '@/lib/locale'
 import { sendJson } from '@/lib/fetcher'
 import { MAX_INTERESTS } from '@/lib/validation'
+import { FaceAgeCheck } from '@/components/face-age-check'
 
 const STEP_COUNT = 3
 
@@ -31,6 +32,7 @@ export function OnboardingForm({
   const [broadRegion, setBroadRegion] = useState(initialRegion)
   const [interestIds, setInterestIds] = useState(initialInterestIds)
   const [yearOfBirth, setYearOfBirth] = useState('')
+  const [faceAgeConfirmed, setFaceAgeConfirmed] = useState(false)
   const [error, setError] = useState('')
   const [isPending, setIsPending] = useState(false)
 
@@ -39,7 +41,7 @@ export function OnboardingForm({
   function canContinue() {
     if (step === 0) return displayName.trim().length > 0 && spokenLanguages.length > 0
     if (step === 1) return interestIds.length > 0
-    return /^\d{4}$/.test(yearOfBirth)
+    return /^\d{4}$/.test(yearOfBirth) && faceAgeConfirmed
   }
 
   async function finish(event) {
@@ -160,6 +162,17 @@ export function OnboardingForm({
       {step === 2 && (
         <section className="flex flex-col gap-4">
           <p className="text-lg leading-relaxed text-muted-foreground">{t('verifyIntro')}</p>
+          <FaceAgeCheck
+            locale={locale}
+            onVerified={(age) => {
+              setFaceAgeConfirmed(true)
+              setError('')
+            }}
+            onRejected={(age) => {
+              setFaceAgeConfirmed(false)
+              setError(t('ageNotEligible'))
+            }}
+          />
           <p className="rounded-lg bg-muted p-4 text-base text-foreground">{t('demoVerifyNotice')}</p>
           <div className="flex flex-col gap-2">
             <label htmlFor="yearOfBirth" className="text-lg font-bold text-foreground">
